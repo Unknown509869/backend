@@ -1,5 +1,16 @@
-const functions = require("firebase-functions");
+const express = require("express");
+const app = express();
 
-exports.hello = functions.https.onRequest((req, res) => {
+app.get("/", (req, res) => {
   res.send("Backend working 🔥");
+});
+
+app.get("/api", (req, res) => {
+  res.json({ message: "API is working 🚀" });
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("Server running on port " + PORT);
 });
